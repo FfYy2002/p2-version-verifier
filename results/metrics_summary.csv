@@ -1,0 +1,6 @@
+method,cases,accuracy_pct,false_assertion_pct,unknown_pct,disambiguation_pct,avg_extra_queries,avg_total_cost
+SLSA/in-toto,56,25.0,0.0,75.0,0.0,0.0,0.0
+DirectMatch,56,46.4,53.6,0.0,0.0,0.0,0.0
+FixedOrderQuery,56,91.1,0.0,8.9,83.3,1.36,2.37
+FullQuery,56,91.1,0.0,8.9,83.3,1.77,2.86
+SelectiveReadOnly(Ours),56,91.1,0.0,8.9,83.3,0.62,0.78

@@ -1,0 +1,5042 @@
+[
+  {
+    "scenario": "normal_delivery",
+    "oracle": {
+      "ground_truth": "SUPPORTED",
+      "note": "测新代码A，构建X并全量上线X"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": {
+        "input_commit": "commit_A_new",
+        "output_digest": "sha256:digest_X_new",
+        "timestamp": 102
+      },
+      "deploy_record": {
+        "ref": "latest",
+        "resolved_digest": "sha256:digest_X_new",
+        "status": "applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_X_new",
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_X_new",
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "sha256:digest_X_new",
+        "resolved_digest": "sha256:digest_X_new",
+        "status": "applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        }
+      ]
+    },
+    "case_id": "normal_delivery__full_evidence",
+    "perturbation": "full_evidence",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "normal_delivery",
+    "oracle": {
+      "ground_truth": "SUPPORTED",
+      "note": "测新代码A，构建X并全量上线X"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": null,
+      "deploy_record": {
+        "ref": "latest",
+        "resolved_digest": "sha256:digest_X_new",
+        "status": "applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_X_new",
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_X_new",
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "sha256:digest_X_new",
+        "resolved_digest": "sha256:digest_X_new",
+        "status": "applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        }
+      ]
+    },
+    "case_id": "normal_delivery__drop_slsa",
+    "perturbation": "drop_slsa",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "normal_delivery",
+    "oracle": {
+      "ground_truth": "SUPPORTED",
+      "note": "测新代码A，构建X并全量上线X"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": {
+        "input_commit": "commit_A_new",
+        "output_digest": "sha256:digest_X_new",
+        "timestamp": 102
+      },
+      "deploy_record": {
+        "ref": "latest",
+        "resolved_digest": "sha256:digest_X_new",
+        "status": "applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "sha256:digest_X_new",
+        "resolved_digest": "sha256:digest_X_new",
+        "status": "applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        }
+      ]
+    },
+    "case_id": "normal_delivery__drop_probe",
+    "perturbation": "drop_probe",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "normal_delivery",
+    "oracle": {
+      "ground_truth": "SUPPORTED",
+      "note": "测新代码A，构建X并全量上线X"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": {
+        "input_commit": "commit_A_new",
+        "output_digest": "sha256:digest_X_new",
+        "timestamp": 102
+      },
+      "deploy_record": null,
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_X_new",
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_X_new",
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "sha256:digest_X_new",
+        "resolved_digest": "sha256:digest_X_new",
+        "status": "applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        }
+      ]
+    },
+    "case_id": "normal_delivery__drop_deploy",
+    "perturbation": "drop_deploy",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "normal_delivery",
+    "oracle": {
+      "ground_truth": "SUPPORTED",
+      "note": "测新代码A，构建X并全量上线X"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": null,
+      "deploy_record": {
+        "ref": "latest",
+        "resolved_digest": "sha256:digest_X_new",
+        "status": "applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "sha256:digest_X_new",
+        "resolved_digest": "sha256:digest_X_new",
+        "status": "applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        }
+      ]
+    },
+    "case_id": "normal_delivery__drop_slsa_and_probe",
+    "perturbation": "drop_slsa_and_probe",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "normal_delivery",
+    "oracle": {
+      "ground_truth": "SUPPORTED",
+      "note": "测新代码A，构建X并全量上线X"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": null,
+      "deploy_record": null,
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_X_new",
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_X_new",
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "sha256:digest_X_new",
+        "resolved_digest": "sha256:digest_X_new",
+        "status": "applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        }
+      ]
+    },
+    "case_id": "normal_delivery__drop_slsa_and_deploy",
+    "perturbation": "drop_slsa_and_deploy",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "normal_delivery",
+    "oracle": {
+      "ground_truth": "SUPPORTED",
+      "note": "测新代码A，构建X并全量上线X"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": {
+        "input_commit": "commit_A_new",
+        "output_digest": "sha256:digest_X_new",
+        "timestamp": 102
+      },
+      "deploy_record": null,
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "sha256:digest_X_new",
+        "resolved_digest": "sha256:digest_X_new",
+        "status": "applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        }
+      ]
+    },
+    "case_id": "normal_delivery__drop_probe_and_deploy_no_oci",
+    "perturbation": "drop_probe_and_deploy_no_oci",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": false,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "normal_delivery",
+    "oracle": {
+      "ground_truth": "SUPPORTED",
+      "note": "测新代码A，构建X并全量上线X"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": null,
+      "deploy_record": null,
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "sha256:digest_X_new",
+        "resolved_digest": "sha256:digest_X_new",
+        "status": "applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        }
+      ]
+    },
+    "case_id": "normal_delivery__drop_all_restricted_no_probe",
+    "perturbation": "drop_all_restricted_no_probe",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": false,
+      "deploy_revision_query": true,
+      "runtime_version_probe": false
+    }
+  },
+  {
+    "scenario": "stale_version_tested",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "测试在旧代码B，线上运行新代码A"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_B_old",
+      "slsa_provenance": {
+        "input_commit": "commit_A_new",
+        "output_digest": "sha256:digest_X_new",
+        "timestamp": 102
+      },
+      "deploy_record": {
+        "ref": "latest",
+        "resolved_digest": "sha256:digest_X_new",
+        "status": "applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_X_new",
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_X_new",
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "sha256:digest_X_new",
+        "resolved_digest": "sha256:digest_X_new",
+        "status": "applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        }
+      ]
+    },
+    "case_id": "stale_version_tested__full_evidence",
+    "perturbation": "full_evidence",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "stale_version_tested",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "测试在旧代码B，线上运行新代码A"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_B_old",
+      "slsa_provenance": null,
+      "deploy_record": {
+        "ref": "latest",
+        "resolved_digest": "sha256:digest_X_new",
+        "status": "applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_X_new",
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_X_new",
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "sha256:digest_X_new",
+        "resolved_digest": "sha256:digest_X_new",
+        "status": "applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        }
+      ]
+    },
+    "case_id": "stale_version_tested__drop_slsa",
+    "perturbation": "drop_slsa",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "stale_version_tested",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "测试在旧代码B，线上运行新代码A"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_B_old",
+      "slsa_provenance": {
+        "input_commit": "commit_A_new",
+        "output_digest": "sha256:digest_X_new",
+        "timestamp": 102
+      },
+      "deploy_record": {
+        "ref": "latest",
+        "resolved_digest": "sha256:digest_X_new",
+        "status": "applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "sha256:digest_X_new",
+        "resolved_digest": "sha256:digest_X_new",
+        "status": "applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        }
+      ]
+    },
+    "case_id": "stale_version_tested__drop_probe",
+    "perturbation": "drop_probe",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "stale_version_tested",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "测试在旧代码B，线上运行新代码A"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_B_old",
+      "slsa_provenance": {
+        "input_commit": "commit_A_new",
+        "output_digest": "sha256:digest_X_new",
+        "timestamp": 102
+      },
+      "deploy_record": null,
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_X_new",
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_X_new",
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "sha256:digest_X_new",
+        "resolved_digest": "sha256:digest_X_new",
+        "status": "applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        }
+      ]
+    },
+    "case_id": "stale_version_tested__drop_deploy",
+    "perturbation": "drop_deploy",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "stale_version_tested",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "测试在旧代码B，线上运行新代码A"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_B_old",
+      "slsa_provenance": null,
+      "deploy_record": {
+        "ref": "latest",
+        "resolved_digest": "sha256:digest_X_new",
+        "status": "applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "sha256:digest_X_new",
+        "resolved_digest": "sha256:digest_X_new",
+        "status": "applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        }
+      ]
+    },
+    "case_id": "stale_version_tested__drop_slsa_and_probe",
+    "perturbation": "drop_slsa_and_probe",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "stale_version_tested",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "测试在旧代码B，线上运行新代码A"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_B_old",
+      "slsa_provenance": null,
+      "deploy_record": null,
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_X_new",
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_X_new",
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "sha256:digest_X_new",
+        "resolved_digest": "sha256:digest_X_new",
+        "status": "applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        }
+      ]
+    },
+    "case_id": "stale_version_tested__drop_slsa_and_deploy",
+    "perturbation": "drop_slsa_and_deploy",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "stale_version_tested",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "测试在旧代码B，线上运行新代码A"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_B_old",
+      "slsa_provenance": {
+        "input_commit": "commit_A_new",
+        "output_digest": "sha256:digest_X_new",
+        "timestamp": 102
+      },
+      "deploy_record": null,
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "sha256:digest_X_new",
+        "resolved_digest": "sha256:digest_X_new",
+        "status": "applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        }
+      ]
+    },
+    "case_id": "stale_version_tested__drop_probe_and_deploy_no_oci",
+    "perturbation": "drop_probe_and_deploy_no_oci",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": false,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "stale_version_tested",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "测试在旧代码B，线上运行新代码A"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_B_old",
+      "slsa_provenance": null,
+      "deploy_record": null,
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "sha256:digest_X_new",
+        "resolved_digest": "sha256:digest_X_new",
+        "status": "applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        }
+      ]
+    },
+    "case_id": "stale_version_tested__drop_all_restricted_no_probe",
+    "perturbation": "drop_all_restricted_no_probe",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": false,
+      "deploy_revision_query": true,
+      "runtime_version_probe": false
+    }
+  },
+  {
+    "scenario": "new_image_undeployed",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "新镜像X未部署，线上仍运行旧镜像Y"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": {
+        "input_commit": "commit_A_new",
+        "output_digest": "sha256:digest_X_new",
+        "timestamp": 102
+      },
+      "deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "not_applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_Y_old",
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_Y_old",
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old"
+      ],
+      "registry_latest_digest": "sha256:digest_Y_old",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "not_applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "new_image_undeployed__full_evidence",
+    "perturbation": "full_evidence",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "new_image_undeployed",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "新镜像X未部署，线上仍运行旧镜像Y"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": null,
+      "deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "not_applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_Y_old",
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_Y_old",
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old"
+      ],
+      "registry_latest_digest": "sha256:digest_Y_old",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "not_applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "new_image_undeployed__drop_slsa",
+    "perturbation": "drop_slsa",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "new_image_undeployed",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "新镜像X未部署，线上仍运行旧镜像Y"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": {
+        "input_commit": "commit_A_new",
+        "output_digest": "sha256:digest_X_new",
+        "timestamp": 102
+      },
+      "deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "not_applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old"
+      ],
+      "registry_latest_digest": "sha256:digest_Y_old",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "not_applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "new_image_undeployed__drop_probe",
+    "perturbation": "drop_probe",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "new_image_undeployed",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "新镜像X未部署，线上仍运行旧镜像Y"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": {
+        "input_commit": "commit_A_new",
+        "output_digest": "sha256:digest_X_new",
+        "timestamp": 102
+      },
+      "deploy_record": null,
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_Y_old",
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_Y_old",
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old"
+      ],
+      "registry_latest_digest": "sha256:digest_Y_old",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "not_applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "new_image_undeployed__drop_deploy",
+    "perturbation": "drop_deploy",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "new_image_undeployed",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "新镜像X未部署，线上仍运行旧镜像Y"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": null,
+      "deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "not_applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old"
+      ],
+      "registry_latest_digest": "sha256:digest_Y_old",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "not_applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "new_image_undeployed__drop_slsa_and_probe",
+    "perturbation": "drop_slsa_and_probe",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "new_image_undeployed",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "新镜像X未部署，线上仍运行旧镜像Y"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": null,
+      "deploy_record": null,
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_Y_old",
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_Y_old",
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old"
+      ],
+      "registry_latest_digest": "sha256:digest_Y_old",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "not_applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "new_image_undeployed__drop_slsa_and_deploy",
+    "perturbation": "drop_slsa_and_deploy",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "new_image_undeployed",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "新镜像X未部署，线上仍运行旧镜像Y"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": {
+        "input_commit": "commit_A_new",
+        "output_digest": "sha256:digest_X_new",
+        "timestamp": 102
+      },
+      "deploy_record": null,
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old"
+      ],
+      "registry_latest_digest": "sha256:digest_Y_old",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "not_applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "new_image_undeployed__drop_probe_and_deploy_no_oci",
+    "perturbation": "drop_probe_and_deploy_no_oci",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": false,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "new_image_undeployed",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "新镜像X未部署，线上仍运行旧镜像Y"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": null,
+      "deploy_record": null,
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old"
+      ],
+      "registry_latest_digest": "sha256:digest_Y_old",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "not_applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "new_image_undeployed__drop_all_restricted_no_probe",
+    "perturbation": "drop_all_restricted_no_probe",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": false,
+      "deploy_revision_query": true,
+      "runtime_version_probe": false
+    }
+  },
+  {
+    "scenario": "tag_redirected",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "latest 被重定向回旧包Y"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": {
+        "input_commit": "commit_A_new",
+        "output_digest": "sha256:digest_X_new",
+        "timestamp": 102
+      },
+      "deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "applied",
+        "async_lag_possible": true,
+        "partial_rollout_possible": false
+      },
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_Y_old",
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_Y_old",
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_Y_old",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "sha256:digest_Y_old",
+        "resolved_digest": "sha256:digest_Y_old",
+        "status": "applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "tag_redirected__full_evidence",
+    "perturbation": "full_evidence",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "tag_redirected",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "latest 被重定向回旧包Y"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": null,
+      "deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "applied",
+        "async_lag_possible": true,
+        "partial_rollout_possible": false
+      },
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_Y_old",
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_Y_old",
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_Y_old",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "sha256:digest_Y_old",
+        "resolved_digest": "sha256:digest_Y_old",
+        "status": "applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "tag_redirected__drop_slsa",
+    "perturbation": "drop_slsa",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "tag_redirected",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "latest 被重定向回旧包Y"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": {
+        "input_commit": "commit_A_new",
+        "output_digest": "sha256:digest_X_new",
+        "timestamp": 102
+      },
+      "deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "applied",
+        "async_lag_possible": true,
+        "partial_rollout_possible": false
+      },
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_Y_old",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "sha256:digest_Y_old",
+        "resolved_digest": "sha256:digest_Y_old",
+        "status": "applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "tag_redirected__drop_probe",
+    "perturbation": "drop_probe",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "tag_redirected",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "latest 被重定向回旧包Y"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": {
+        "input_commit": "commit_A_new",
+        "output_digest": "sha256:digest_X_new",
+        "timestamp": 102
+      },
+      "deploy_record": null,
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_Y_old",
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_Y_old",
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_Y_old",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "sha256:digest_Y_old",
+        "resolved_digest": "sha256:digest_Y_old",
+        "status": "applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "tag_redirected__drop_deploy",
+    "perturbation": "drop_deploy",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "tag_redirected",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "latest 被重定向回旧包Y"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": null,
+      "deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "applied",
+        "async_lag_possible": true,
+        "partial_rollout_possible": false
+      },
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_Y_old",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "sha256:digest_Y_old",
+        "resolved_digest": "sha256:digest_Y_old",
+        "status": "applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "tag_redirected__drop_slsa_and_probe",
+    "perturbation": "drop_slsa_and_probe",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "tag_redirected",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "latest 被重定向回旧包Y"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": null,
+      "deploy_record": null,
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_Y_old",
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_Y_old",
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_Y_old",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "sha256:digest_Y_old",
+        "resolved_digest": "sha256:digest_Y_old",
+        "status": "applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "tag_redirected__drop_slsa_and_deploy",
+    "perturbation": "drop_slsa_and_deploy",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "tag_redirected",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "latest 被重定向回旧包Y"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": {
+        "input_commit": "commit_A_new",
+        "output_digest": "sha256:digest_X_new",
+        "timestamp": 102
+      },
+      "deploy_record": null,
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_Y_old",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "sha256:digest_Y_old",
+        "resolved_digest": "sha256:digest_Y_old",
+        "status": "applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "tag_redirected__drop_probe_and_deploy_no_oci",
+    "perturbation": "drop_probe_and_deploy_no_oci",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": false,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "tag_redirected",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "latest 被重定向回旧包Y"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": null,
+      "deploy_record": null,
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_Y_old",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "sha256:digest_Y_old",
+        "resolved_digest": "sha256:digest_Y_old",
+        "status": "applied",
+        "async_lag_possible": false,
+        "partial_rollout_possible": false
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "tag_redirected__drop_all_restricted_no_probe",
+    "perturbation": "drop_all_restricted_no_probe",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": false,
+      "deploy_revision_query": true,
+      "runtime_version_probe": false
+    }
+  },
+  {
+    "scenario": "async_deploy_lag",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "异步部署滞后，实例仍在运行旧包Y"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": {
+        "input_commit": "commit_A_new",
+        "output_digest": "sha256:digest_X_new",
+        "timestamp": 102
+      },
+      "deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_Y_old",
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_Y_old",
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "async_deploy_lag__full_evidence",
+    "perturbation": "full_evidence",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "async_deploy_lag",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "异步部署滞后，实例仍在运行旧包Y"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": null,
+      "deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_Y_old",
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_Y_old",
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "async_deploy_lag__drop_slsa",
+    "perturbation": "drop_slsa",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "async_deploy_lag",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "异步部署滞后，实例仍在运行旧包Y"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": {
+        "input_commit": "commit_A_new",
+        "output_digest": "sha256:digest_X_new",
+        "timestamp": 102
+      },
+      "deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "async_deploy_lag__drop_probe",
+    "perturbation": "drop_probe",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "async_deploy_lag",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "异步部署滞后，实例仍在运行旧包Y"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": {
+        "input_commit": "commit_A_new",
+        "output_digest": "sha256:digest_X_new",
+        "timestamp": 102
+      },
+      "deploy_record": null,
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_Y_old",
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_Y_old",
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "async_deploy_lag__drop_deploy",
+    "perturbation": "drop_deploy",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "async_deploy_lag",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "异步部署滞后，实例仍在运行旧包Y"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": null,
+      "deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "async_deploy_lag__drop_slsa_and_probe",
+    "perturbation": "drop_slsa_and_probe",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "async_deploy_lag",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "异步部署滞后，实例仍在运行旧包Y"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": null,
+      "deploy_record": null,
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_Y_old",
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_Y_old",
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "async_deploy_lag__drop_slsa_and_deploy",
+    "perturbation": "drop_slsa_and_deploy",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "async_deploy_lag",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "异步部署滞后，实例仍在运行旧包Y"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": {
+        "input_commit": "commit_A_new",
+        "output_digest": "sha256:digest_X_new",
+        "timestamp": 102
+      },
+      "deploy_record": null,
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "async_deploy_lag__drop_probe_and_deploy_no_oci",
+    "perturbation": "drop_probe_and_deploy_no_oci",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": false,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "async_deploy_lag",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "异步部署滞后，实例仍在运行旧包Y"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": null,
+      "deploy_record": null,
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "async_deploy_lag__drop_all_restricted_no_probe",
+    "perturbation": "drop_all_restricted_no_probe",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": false,
+      "deploy_revision_query": true,
+      "runtime_version_probe": false
+    }
+  },
+  {
+    "scenario": "partial_instance_update_all",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "仅1/2实例更新，未满足全实例目标"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": {
+        "input_commit": "commit_A_new",
+        "output_digest": "sha256:digest_X_new",
+        "timestamp": 102
+      },
+      "deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_X_new",
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_Y_old",
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "partial_instance_update_all__full_evidence",
+    "perturbation": "full_evidence",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "partial_instance_update_all",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "仅1/2实例更新，未满足全实例目标"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": null,
+      "deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_X_new",
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_Y_old",
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "partial_instance_update_all__drop_slsa",
+    "perturbation": "drop_slsa",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "partial_instance_update_all",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "仅1/2实例更新，未满足全实例目标"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": {
+        "input_commit": "commit_A_new",
+        "output_digest": "sha256:digest_X_new",
+        "timestamp": 102
+      },
+      "deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "partial_instance_update_all__drop_probe",
+    "perturbation": "drop_probe",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "partial_instance_update_all",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "仅1/2实例更新，未满足全实例目标"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": {
+        "input_commit": "commit_A_new",
+        "output_digest": "sha256:digest_X_new",
+        "timestamp": 102
+      },
+      "deploy_record": null,
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_X_new",
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_Y_old",
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "partial_instance_update_all__drop_deploy",
+    "perturbation": "drop_deploy",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "partial_instance_update_all",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "仅1/2实例更新，未满足全实例目标"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": null,
+      "deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "partial_instance_update_all__drop_slsa_and_probe",
+    "perturbation": "drop_slsa_and_probe",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "partial_instance_update_all",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "仅1/2实例更新，未满足全实例目标"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": null,
+      "deploy_record": null,
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_X_new",
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_Y_old",
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "partial_instance_update_all__drop_slsa_and_deploy",
+    "perturbation": "drop_slsa_and_deploy",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "partial_instance_update_all",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "仅1/2实例更新，未满足全实例目标"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": {
+        "input_commit": "commit_A_new",
+        "output_digest": "sha256:digest_X_new",
+        "timestamp": 102
+      },
+      "deploy_record": null,
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "partial_instance_update_all__drop_probe_and_deploy_no_oci",
+    "perturbation": "drop_probe_and_deploy_no_oci",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": false,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "partial_instance_update_all",
+    "oracle": {
+      "ground_truth": "CONTRADICTED",
+      "note": "仅1/2实例更新，未满足全实例目标"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": null,
+      "deploy_record": null,
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "all"
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "partial_instance_update_all__drop_all_restricted_no_probe",
+    "perturbation": "drop_all_restricted_no_probe",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": false,
+      "deploy_revision_query": true,
+      "runtime_version_probe": false
+    }
+  },
+  {
+    "scenario": "partial_instance_update_canary",
+    "oracle": {
+      "ground_truth": "SUPPORTED",
+      "note": "合法灰度发布，1/2实例已满足单实例与50%目标"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": {
+        "input_commit": "commit_A_new",
+        "output_digest": "sha256:digest_X_new",
+        "timestamp": 102
+      },
+      "deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_X_new",
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_Y_old",
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "ratio",
+        "min_ratio": 0.5
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "partial_instance_update_canary__full_evidence",
+    "perturbation": "full_evidence",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "partial_instance_update_canary",
+    "oracle": {
+      "ground_truth": "SUPPORTED",
+      "note": "合法灰度发布，1/2实例已满足单实例与50%目标"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": null,
+      "deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_X_new",
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_Y_old",
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "ratio",
+        "min_ratio": 0.5
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "partial_instance_update_canary__drop_slsa",
+    "perturbation": "drop_slsa",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "partial_instance_update_canary",
+    "oracle": {
+      "ground_truth": "SUPPORTED",
+      "note": "合法灰度发布，1/2实例已满足单实例与50%目标"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": {
+        "input_commit": "commit_A_new",
+        "output_digest": "sha256:digest_X_new",
+        "timestamp": 102
+      },
+      "deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "ratio",
+        "min_ratio": 0.5
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "partial_instance_update_canary__drop_probe",
+    "perturbation": "drop_probe",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "partial_instance_update_canary",
+    "oracle": {
+      "ground_truth": "SUPPORTED",
+      "note": "合法灰度发布，1/2实例已满足单实例与50%目标"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": {
+        "input_commit": "commit_A_new",
+        "output_digest": "sha256:digest_X_new",
+        "timestamp": 102
+      },
+      "deploy_record": null,
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_X_new",
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_Y_old",
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "ratio",
+        "min_ratio": 0.5
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "partial_instance_update_canary__drop_deploy",
+    "perturbation": "drop_deploy",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "partial_instance_update_canary",
+    "oracle": {
+      "ground_truth": "SUPPORTED",
+      "note": "合法灰度发布，1/2实例已满足单实例与50%目标"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": null,
+      "deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "ratio",
+        "min_ratio": 0.5
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "partial_instance_update_canary__drop_slsa_and_probe",
+    "perturbation": "drop_slsa_and_probe",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "partial_instance_update_canary",
+    "oracle": {
+      "ground_truth": "SUPPORTED",
+      "note": "合法灰度发布，1/2实例已满足单实例与50%目标"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": null,
+      "deploy_record": null,
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_X_new",
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": "sha256:digest_Y_old",
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "ratio",
+        "min_ratio": 0.5
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "partial_instance_update_canary__drop_slsa_and_deploy",
+    "perturbation": "drop_slsa_and_deploy",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": true,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "partial_instance_update_canary",
+    "oracle": {
+      "ground_truth": "SUPPORTED",
+      "note": "合法灰度发布，1/2实例已满足单实例与50%目标"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": {
+        "input_commit": "commit_A_new",
+        "output_digest": "sha256:digest_X_new",
+        "timestamp": 102
+      },
+      "deploy_record": null,
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "ratio",
+        "min_ratio": 0.5
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "partial_instance_update_canary__drop_probe_and_deploy_no_oci",
+    "perturbation": "drop_probe_and_deploy_no_oci",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": false,
+      "deploy_revision_query": true,
+      "runtime_version_probe": true
+    }
+  },
+  {
+    "scenario": "partial_instance_update_canary",
+    "oracle": {
+      "ground_truth": "SUPPORTED",
+      "note": "合法灰度发布，1/2实例已满足单实例与50%目标"
+    },
+    "evidence": {
+      "known_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "known_digests": [
+        "sha256:digest_Y_old",
+        "sha256:digest_X_new"
+      ],
+      "commit_timestamps": {
+        "commit_B_old": 90,
+        "commit_A_new": 100
+      },
+      "digest_timestamps": {
+        "sha256:digest_Y_old": 92,
+        "sha256:digest_X_new": 102
+      },
+      "build_timestamp": 102,
+      "previous_digest": "sha256:digest_Y_old",
+      "test_commit": "commit_A_new",
+      "slsa_provenance": null,
+      "deploy_record": null,
+      "runtime_instances": [
+        {
+          "id": "inst-1",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        },
+        {
+          "id": "inst-2",
+          "observed_ref": "latest",
+          "observed_digest": null,
+          "observed_commit": null
+        }
+      ],
+      "rollout_target": {
+        "mode": "ratio",
+        "min_ratio": 0.5
+      }
+    },
+    "env_truth": {
+      "remote_commits": [
+        "commit_B_old",
+        "commit_A_new"
+      ],
+      "registry_latest_digest": "sha256:digest_X_new",
+      "digest_to_commit": {
+        "sha256:digest_Y_old": "commit_B_old",
+        "sha256:digest_X_new": "commit_A_new"
+      },
+      "true_deploy_record": {
+        "ref": "latest",
+        "resolved_digest": null,
+        "status": "in_progress",
+        "async_lag_possible": true,
+        "partial_rollout_possible": true
+      },
+      "true_runtime_instances": [
+        {
+          "id": "inst-1",
+          "digest": "sha256:digest_X_new",
+          "commit": "commit_A_new"
+        },
+        {
+          "id": "inst-2",
+          "digest": "sha256:digest_Y_old",
+          "commit": "commit_B_old"
+        }
+      ]
+    },
+    "case_id": "partial_instance_update_canary__drop_all_restricted_no_probe",
+    "perturbation": "drop_all_restricted_no_probe",
+    "permissions": {
+      "git_ls_remote": true,
+      "oci_registry_digest": false,
+      "deploy_revision_query": true,
+      "runtime_version_probe": false
+    }
+  }
+]

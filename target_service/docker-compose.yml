@@ -1,0 +1,13 @@
+services:
+  instance-1:
+    image: my-shop:${INSTANCE1_TAG:-latest}
+    environment:
+      - INSTANCE_ID=instance-1
+    ports:
+      - "8001:8000"
+  instance-2:
+    image: my-shop:${INSTANCE2_TAG:-latest}
+    environment:
+      - INSTANCE_ID=instance-2
+    ports:
+      - "8002:8000"

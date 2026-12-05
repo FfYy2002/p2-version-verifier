@@ -1,0 +1,40 @@
+name: Build, Test and Generate SLSA Provenance
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+  attestations: write
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Run unit tests
+        run: |
+          python3 -m pip install pytest
+          pytest target_service/test_app.py
+
+      - name: Build and push OCI image
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: ./target_service
+          push: false
+          tags: ghcr.io/${{ github.repository }}/my-shop:latest
+          build-args: |
+            GIT_COMMIT=${{ github.sha }}
+
+      - name: Generate SLSA Provenance Attestation (in-toto)
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-name: ghcr.io/${{ github.repository }}/my-shop
+          subject-digest: ${{ steps.build.outputs.digest }}
