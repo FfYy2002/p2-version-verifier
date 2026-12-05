@@ -1,4 +1,4 @@
-name: Build, Test and Generate SLSA Provenance
+﻿name: Build, Test and Generate SLSA Provenance
 
 on:
   push:
@@ -23,18 +23,29 @@ jobs:
           python3 -m pip install pytest
           pytest target_service/test_app.py
 
+      - name: Set lowercase image name
+        id: meta
+        run: echo "image=ghcr.io/${GITHUB_REPOSITORY,,}/my-shop" >> $GITHUB_OUTPUT
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Build and push OCI image
         id: build
         uses: docker/build-push-action@v6
         with:
           context: ./target_service
-          push: false
-          tags: ghcr.io/${{ github.repository }}/my-shop:latest
+          push: true
+          tags: ${{ steps.meta.outputs.image }}:latest
           build-args: |
             GIT_COMMIT=${{ github.sha }}
 
       - name: Generate SLSA Provenance Attestation (in-toto)
         uses: actions/attest-build-provenance@v2
         with:
-          subject-name: ghcr.io/${{ github.repository }}/my-shop
+          subject-name: ${{ steps.meta.outputs.image }}
           subject-digest: ${{ steps.build.outputs.digest }}
